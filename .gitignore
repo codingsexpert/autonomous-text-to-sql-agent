@@ -11,3 +11,8 @@ __pycache__/
 venv/
 chat_logs.db
 query_cache.json
+query_cache.db
+uploads/
+.vercel
+.env*
+!.env.example

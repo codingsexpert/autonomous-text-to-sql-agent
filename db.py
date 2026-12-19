@@ -58,6 +58,12 @@ deliveries_filtered.to_sql("deliveries", conn, if_exists="replace", index=False)
 cur = conn.cursor()
 cur.execute("CREATE INDEX IF NOT EXISTS idx_deliveries_match ON deliveries(match_id)")
 cur.execute("CREATE INDEX IF NOT EXISTS idx_matches_id ON matches(id)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_matches_season ON matches(season)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_matches_winner ON matches(winner)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_deliveries_batter ON deliveries(batter)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_deliveries_bowler ON deliveries(bowler)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_deliveries_non_striker ON deliveries(non_striker)")
+cur.execute("CREATE INDEX IF NOT EXISTS idx_deliveries_dismissed ON deliveries(player_dismissed)")
 conn.commit()
 
 # ---------- 5. Sanity checks ----------
